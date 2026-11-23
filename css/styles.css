@@ -704,3 +704,175 @@ button:disabled {
         font-size: 0.9rem;
     }
 }
+
+/* Assignment 13 - Code Rover: Mars Mission */
+
+.rover-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.rover-stats p {
+    padding: 12px 20px;
+    margin: 0;
+    background-color: #e7f0f8;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#gameStatus {
+    padding: 15px;
+    margin: 20px 0;
+    background-color: #fff3df;
+    border-left: 5px solid #c76b32;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Mars Game Board */
+
+.rover-board-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.rover-board {
+    --grid-size: 5;
+
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    background-color: #9b4b30;
+    border: 5px solid #673322;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.rover-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    background-color: #e9af82;
+    border: 1px solid #c47a50;
+    border-radius: 5px;
+    font-size: clamp(1rem, 3vw, 2.2rem);
+    overflow: hidden;
+}
+
+.rover-cell:nth-child(even) {
+    background-color: #e2a175;
+}
+
+.rover-player {
+    background-color: #f8dd97 !important;
+    border: 2px solid #e4a632;
+}
+
+.rover-rock {
+    background-color: #b37e63 !important;
+}
+
+.rover-sample {
+    background-color: #b6e2db !important;
+}
+
+.rover-goal {
+    background-color: #b9dca4 !important;
+}
+
+/* Programming Controls */
+
+.rover-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.rover-controls button {
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.rover-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Command Queue */
+
+.rover-program {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 90px;
+    padding: 18px;
+    margin: 20px 0;
+    border: 2px dashed #1f4e79;
+    border-radius: 8px;
+    background-color: #f5f8fb;
+    box-sizing: border-box;
+}
+
+.rover-command {
+    padding: 10px 14px;
+    border: 1px solid #1f4e79;
+    border-radius: 6px;
+    background-color: #e7f0f8;
+    color: #173a5d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rover-command:hover:not(:disabled) {
+    background-color: #cce1f2;
+}
+
+.rover-command:focus-visible,
+.rover-controls button:focus-visible {
+    outline: 3px solid #e4a632;
+    outline-offset: 3px;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 700px) {
+    .rover-board {
+        gap: 3px;
+        padding: 5px;
+        border-width: 3px;
+    }
+
+    .rover-cell {
+        font-size: clamp(0.9rem, 3.5vw, 1.5rem);
+        border-radius: 3px;
+    }
+
+    .rover-stats {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .rover-controls {
+        gap: 8px;
+    }
+
+    .rover-controls button {
+        padding: 10px 12px;
+    }
+
+    .rover-program {
+        padding: 12px;
+    }
+}

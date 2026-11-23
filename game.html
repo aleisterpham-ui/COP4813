@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Code Rover Mars Mission educational JavaScript game created by Aleister Pham for COP4813 Web Systems I.">
+
+    <title>Assignment 13 - Code Rover | Aleister Pham</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Assignment 13 - Game Part 1</h1>
+        <p>COP4813 - Web Systems I</p>
+    </header>
+
+    <nav id="site-nav" aria-label="Main navigation"></nav>
+
+    <main>
+
+        <section>
+            <h2>Code Rover: Mars Mission</h2>
+
+            <p>
+                Welcome to Mars! Program a robotic rover
+                to navigate across the planet, collect
+                scientific samples, and reach its destination.
+            </p>
+
+            <h3>How to Play</h3>
+
+            <ol>
+                <li>Look at the Mars map and locate your rover.</li>
+                <li>Use Forward, Turn Left, and Turn Right to create commands.</li>
+                <li>Click Run Program to execute your commands.</li>
+                <li>Avoid rocks and collect the scientific sample.</li>
+                <li>Reach the destination to complete the mission.</li>
+                <li>Earn points by completing missions efficiently.</li>
+            </ol>
+
+            <p>
+                Each Forward command moves the rover one square.
+                Turning changes its direction without moving it.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>Mission Control</h2>
+
+            <div class="rover-stats">
+                <p>
+                    <strong>Mission:</strong>
+                    <span id="levelValue">1</span>
+                </p>
+
+                <p>
+                    <strong>Score:</strong>
+                    <span id="scoreValue">0</span>
+                </p>
+
+                <p>
+                    <strong>Commands:</strong>
+                    <span id="commandCount">0</span>
+                </p>
+            </div>
+
+            <h3 id="missionTitle">Mission 1</h3>
+
+            <p id="missionDescription">
+                Preparing your first Mars mission...
+            </p>
+
+            <p id="gameStatus" role="status">
+                Game loading...
+            </p>
+        </section>
+
+
+        <section>
+            <h2>Mars Exploration Map</h2>
+
+            <div class="rover-board-wrapper">
+                <div id="gameBoard" class="rover-board"></div>
+            </div>
+
+            <h3>Map Legend</h3>
+
+            <p>
+                🤖 Rover |
+                🪨 Rock |
+                🔬 Scientific Sample |
+                🏁 Destination
+            </p>
+        </section>
+
+
+        <section>
+            <h2>Programming Commands</h2>
+
+            <p>
+                Build a sequence of commands for your rover.
+                Commands will run in the order you select them.
+            </p>
+
+            <div class="rover-controls">
+                <button type="button" id="forwardButton">
+                    Forward
+                </button>
+
+                <button type="button" id="leftButton">
+                    Turn Left
+                </button>
+
+                <button type="button" id="rightButton">
+                    Turn Right
+                </button>
+            </div>
+
+            <h3>Your Program</h3>
+
+            <div id="programQueue" class="rover-program">
+                <p>No commands added yet.</p>
+            </div>
+
+            <div class="rover-controls">
+                <button type="button" id="runButton">
+                    Run Program
+                </button>
+
+                <button type="button" id="clearButton">
+                    Clear Commands
+                </button>
+
+                <button type="button" id="resetButton">
+                    Reset Mission
+                </button>
+
+                <button type="button" id="nextButton" disabled>
+                    Next Mission
+                </button>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Learning Objectives</h2>
+
+            <p>
+                Code Rover introduces players to programming
+                concepts such as sequencing, algorithms,
+                logical thinking, debugging, and
+                problem-solving.
+            </p>
+
+            <p>
+                Players can learn from mistakes by changing
+                their command sequence and attempting
+                each mission again.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Game created by Aleister Pham</p>
+    </footer>
+
+    <script src="js/game.js"></script>
+    <script src="js/nav.js"></script>
+
+</body>
+
+</html>

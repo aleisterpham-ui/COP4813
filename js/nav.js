@@ -19,7 +19,8 @@ const links = [
     { href: "animation.html", text: "Animation" },
 { href: "mobile.html", text: "Mobile" },
 { href: "advisor.html", text: "Advisor" },
-{ href: "cms.html", text: "CMS Review" }
+{ href: "cms.html", text: "CMS Review" },
+{ href: "game.html", text: "Code Rover" }
 ];
 
     links.forEach(function (linkInfo) {
