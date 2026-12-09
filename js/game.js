@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
         rightButton.disabled = locked || commands.length >= 35;
 
         runButton.disabled = locked || commands.length === 0;
-        clearButton.disabled = running || commands.length === 0;
+        clearButton.disabled = running || missionComplete || commands.length === 0;
         resetButton.disabled = running;
 
         nextButton.disabled =
@@ -229,7 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function loadMission() {
         const mission = getMission();
-
+        status.classList.remove("mission-success");
         commands = [];
         running = false;
 
@@ -287,6 +287,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function finishMission() {
         missionComplete = true;
+        status.classList.add("mission-success");
 
         let points = 0;
 
@@ -332,6 +333,13 @@ document.addEventListener("DOMContentLoaded", function () {
             await delay(400);
 
             const command = commands[index];
+            // Highlight the command currently being executed.
+const commandButtons =
+    programQueue.querySelectorAll(".rover-command");
+
+commandButtons.forEach(function (button, buttonIndex) {
+    button.classList.toggle("executing", buttonIndex === index);
+});
 
             if (command === "L") {
                 rover.direction = (rover.direction + 3) % 4;

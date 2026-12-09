@@ -876,3 +876,22 @@ button:disabled {
         padding: 12px;
     }
 }
+/* Assignment 14 - Active Command Highlight */
+
+.rover-command.executing {
+    background-color: #ffd166;
+    color: #222222;
+    border: 2px solid #e09f24;
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.6);
+    font-weight: bold;
+    opacity: 1;
+}
+/* Assignment 14 - Mission Success Message */
+
+#gameStatus.mission-success {
+    background-color: #e6f4ea;
+    color: #14532d;
+    border-left: 6px solid #2e7d32;
+    box-shadow: 0 0 12px rgba(46, 125, 50, 0.2);
+    font-weight: bold;
+}
